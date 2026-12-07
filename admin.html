@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - Sarkari Yojana 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f3f6;color:#222}
+header{background:#b90000;color:white;padding:18px;text-align:center}
+.container{max-width:950px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;margin-bottom:20px;border-radius:10px;box-shadow:0 2px 8px #ccc}
+h2{margin-top:0;color:#b90000}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:5px;font-size:15px}
+button{padding:11px 18px;border:0;border-radius:5px;background:#b90000;color:white;font-size:15px;cursor:pointer}
+button.delete{background:#555}
+button:disabled{opacity:.6}
+.item{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:6px;overflow-wrap:anywhere}
+.item button{margin-top:10px}
+.hidden{display:none}
+.message{margin:10px 0;font-weight:bold;overflow-wrap:anywhere}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{background:#333}
+.tabs button.active{background:#b90000}
+small{color:#666}
+
+/* RESPONSIVE AUTO-FIT FIX */
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
+body{min-height:100vh}
+.container{width:100%;max-width:none;margin:0 auto;padding:clamp(10px,2vw,22px)}
+#loginBox{width:min(100%,430px);margin:clamp(24px,9vh,90px) auto; text-align:center}
+#loginBox input{display:block;text-align:left}
+#loginBox button{min-width:120px}
+#dashboard{width:100%;max-width:100%}
+#dashboard>.card,.tabs,#servicesSection,#messagesSection{width:100%;max-width:100%}
+.card{min-width:0;overflow-wrap:anywhere}
+.item{min-width:0;max-width:100%}
+input,select,textarea,button{max-width:100%}
+.tabs button{flex:0 1 auto}
+@media(max-width:600px){
+ header{padding:14px 8px}
+ .container{padding:8px}
+ .card{padding:14px;margin-bottom:12px;border-radius:8px}
+ .tabs{gap:6px}
+ .tabs button{flex:1 1 120px;padding:10px 8px}
+ input,select,textarea{font-size:16px}
+ button{padding:10px 13px}
+}
+@media(min-width:601px){
+ #dashboard .card{width:100%}
+}
+
+
+/* POST-LOGIN DASHBOARD CENTER ALIGNMENT FIX */
+#dashboard{
+  display:block;
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0;
+}
+#dashboard.hidden{display:none}
+#dashboard>.card,
+#dashboard>.tabs,
+#dashboard>#servicesSection,
+#dashboard>#messagesSection{
+  width:100%;
+  margin-left:auto;
+  margin-right:auto;
+}
+#dashboard>.card:first-child{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+#dashboard>.card:first-child h2{margin:0}
+#dashboard>.tabs{justify-content:center}
+#servicesSection>.card,
+#messagesSection>.card{
+  width:100%;
+  margin-left:auto;
+  margin-right:auto;
+}
+#dashboard .card h2{text-align:center}
+#serviceList,#contactList{width:100%;text-align:left}
+@media(max-width:600px){
+  #dashboard{padding:0}
+  #dashboard>.card:first-child{justify-content:center;text-align:center}
+  #dashboard>.card:first-child h2{width:100%}
+  #dashboard>.tabs{display:flex;justify-content:center}
+}
+
+</style>
+</head>
+<body>
+<header><h2 style="color:white;margin:0">SARKARI YOJANA 2027</h2><p>Admin Panel</p></header>
+<div class="container">
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+<input type="email" id="email" placeholder="Admin Email" autocomplete="username">
+<input type="password" id="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn">Login</button>
+<div class="message" id="loginMessage"></div>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card"><h2>Admin Dashboard</h2><button id="logoutBtn">Logout</button></div>
+<div class="tabs">
+<button class="active" id="serviceTab">Services</button>
+<button id="aiTab">AI Updates</button>
+<button id="messageTab">Contact Messages</button>
+</div>
+
+<div id="servicesSection">
+<div class="card">
+<h2>Add New Service</h2>
+<label for="category">Select Category</label>
+<select id="category">
+<option value="">Select Category</option>
+<option value="result">Results</option>
+<option value="admit">Admit Cards</option>
+<option value="jobs">Latest Jobs</option>
+<option value="answerKeys">Answer Keys</option>
+<option value="syllabus">Syllabus</option>
+<option value="admission">Admission</option>
+</select>
+<label for="serviceName">Service Name</label>
+<input type="text" id="serviceName" placeholder="Service Name">
+<label for="serviceUrl">Service URL</label>
+<input type="url" id="serviceUrl" placeholder="https://example.com">
+<button id="addServiceBtn">Add Service</button>
+<div class="message" id="serviceMessage"></div>
+</div>
+<div class="card"><h2>Added Services</h2><div id="serviceList">Loading...</div></div>
+</div>
+
+<div id="aiSection" class="hidden">
+<div class="card"><h2>AI Found Updates</h2><p>New items are held for review. Approve only after checking the official notice and link.</p><button id="refreshAiBtn">Refresh Updates</button><div class="message" id="aiMessage"></div><div id="aiList">Loading...</div></div>
+</div>
+
+<div id="messagesSection" class="hidden">
+<div class="card"><h2>Contact Us Messages</h2><div id="contactList">Loading...</div></div>
+</div>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyBRe4Us6g99zxDTAgYj9qkMDQ-FUlomOao",
+  authDomain:"sarkariyojana2027.firebaseapp.com",
+  projectId:"sarkariyojana2027",
+  storageBucket:"sarkariyojana2027.firebasestorage.app",
+  messagingSenderId:"438481802084",
+  appId:"1:438481802084:web:8ca519d5a510e5c5616071"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const categoryNames={
+  result:"Results",admit:"Admit Cards",jobs:"Latest Jobs",
+  answerKeys:"Answer Keys",syllabus:"Syllabus",admission:"Admission"
+};
+
+$("loginBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||!password){$("loginMessage").textContent="Please enter Email and Password!";return;}
+  $("loginBtn").disabled=true;
+  $("loginMessage").textContent="Logging in...";
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    $("loginMessage").textContent="";
+  }catch(error){
+    $("loginMessage").textContent="Login Error: "+error.message;
+  }finally{$("loginBtn").disabled=false;}
+});
+
+onAuthStateChanged(auth,async user=>{
+  if(user){
+    $("loginBox").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    try{
+      const migratedCount=await migrateLegacyServices();
+      if(migratedCount>0) console.info(migratedCount+" पुराने services Admin Panel में जोड़े गए।");
+    }catch(error){
+      console.error("Legacy services migration error:",error);
+    }
+    loadServices();
+    loadMessages();
+  }else{
+    $("loginBox").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+  }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  try{await signOut(auth);}catch(error){alert("Logout Error: "+error.message);}
+});
+
+$("serviceTab").addEventListener("click",()=>{
+  $("servicesSection").classList.remove("hidden");
+  $("messagesSection").classList.add("hidden");
+  $("serviceTab").classList.add("active");
+  $("messageTab").classList.remove("active");
+});
+$("messageTab").addEventListener("click",()=>showSection("messages"));
+$("serviceTab").addEventListener("click",()=>showSection("services"));
+$("aiTab").addEventListener("click",()=>{showSection("ai");loadAiUpdates();});
+$("refreshAiBtn").addEventListener("click",loadAiUpdates);
+function showSection(which){
+  ["servicesSection","aiSection","messagesSection"].forEach(id=>$(id).classList.add("hidden"));
+  ["serviceTab","aiTab","messageTab"].forEach(id=>$(id).classList.remove("active"));
+  const map={services:["servicesSection","serviceTab"],ai:["aiSection","aiTab"],messages:["messagesSection","messageTab"]};
+  $(map[which][0]).classList.remove("hidden");$(map[which][1]).classList.add("active");
+  if(which==="messages")loadMessages();
+}
+
+$("addServiceBtn").addEventListener("click",async()=>{
+  const category=$("category").value;
+  const name=$("serviceName").value.trim();
+  const url=$("serviceUrl").value.trim();
+  if(!category||!name||!url){$("serviceMessage").textContent="Please fill in all fields!";return;}
+  let parsedUrl;
+  try{parsedUrl=new URL(url);}catch{$("serviceMessage").textContent="कृपया सही URL लिखें।";return;}
+  if(!["http:","https:"].includes(parsedUrl.protocol)){
+    $("serviceMessage").textContent="केवल http या https लिंक स्वीकार हैं।";return;
+  }
+  $("addServiceBtn").disabled=true;
+  $("serviceMessage").textContent="Saving...";
+  try{
+    await addDoc(collection(db,"services"),{
+      category,
+      categoryName:categoryNames[category],
+      name,
+      url:parsedUrl.href,
+      createdAt:serverTimestamp()
+    });
+    $("serviceName").value="";
+    $("serviceUrl").value="";
+    $("category").value="";
+    $("serviceMessage").textContent="Service added successfully!";
+    await loadServices();
+  }catch(error){
+    $("serviceMessage").textContent="Error: "+error.message;
+  }finally{$("addServiceBtn").disabled=false;}
+});
+
+// पुराने index.html में पहले से मौजूद लिंक: इन्हें एक बार Firestore में सेव किया जाएगा।
+const legacyServices = [
+  {category:"result", name:"UPESSC Teacher Eligibility Certificate", url:"https://certificates.upessc.org/"},
+  {category:"admit", name:"CTET Admit Card 2026", url:"https://examinationservices.nic.in/ExamSysCTET/downloadadmitcard/frmAuthforCity.aspx?enc=Ei4cajBkK1gZSfgr53ImFfEytN2I3LFrLvNrMJcZJNmO/XE3+xNuu3rFt9agQvt0"},
+  {category:"jobs", name:"UPESSC Online Application", url:"https://apply.upessc.org/"},
+  {category:"answerKeys", name:"UPESSC Online Application", url:"https://apply.upessc.org/"},
+  {category:"syllabus", name:"UPESSC Online Application", url:"https://apply.upessc.org/"},
+  {category:"admission", name:"UPESSC Online Application", url:"https://apply.upessc.org/"}
+];
+
+async function migrateLegacyServices(){
+  const snapshot=await getDocs(collection(db,"services"));
+  const existing=new Set(snapshot.docs.map(item=>{
+    const d=item.data();
+    return [d.category||"",d.name||"",d.url||""].join("|");
+  }));
+  let added=0;
+  for(const item of legacyServices){
+    const key=[item.category,item.name,item.url].join("|");
+    if(existing.has(key)) continue;
+    await addDoc(collection(db,"services"),{
+      ...item,
+      categoryName:categoryNames[item.category],
+      createdAt:serverTimestamp(),
+      migratedFromLegacy:true
+    });
+    existing.add(key);
+    added++;
+  }
+  return added;
+}
+
+async function loadServices(){
+  $("serviceList").textContent="Loading...";
+  try{
+    const snapshot=await getDocs(collection(db,"services"));
+    $("serviceList").innerHTML="";
+    if(snapshot.empty){$("serviceList").textContent="No services available.";return;}
+    const items=snapshot.docs.map(item=>({id:item.id,data:item.data()}));
+    items.sort((a,b)=>{
+      const at=a.data.createdAt?.toMillis?.()||0;
+      const bt=b.data.createdAt?.toMillis?.()||0;
+      return bt-at;
+    });
+    items.forEach(({id,data})=>{
+      const div=document.createElement("div");div.className="item";
+      const title=document.createElement("b");title.textContent=data.name||"";
+      const category=document.createElement("p");
+      category.textContent="Category: "+(data.categoryName||categoryNames[data.category]||data.category||"");
+      const link=document.createElement("a");link.href=data.url||"#";
+      link.textContent=data.url||"";link.target="_blank";link.rel="noopener noreferrer";
+      const del=document.createElement("button");del.className="delete";del.textContent="Delete";
+      del.addEventListener("click",async()=>{
+        if(!confirm("Are you sure you want to delete this service?"))return;
+        del.disabled=true;
+        try{await deleteDoc(doc(db,"services",id));await loadServices();}
+        catch(error){alert("Delete Error: "+error.message);del.disabled=false;}
+      });
+      div.append(title,category,link,document.createElement("br"),del);
+      $("serviceList").appendChild(div);
+    });
+  }catch(error){$("serviceList").textContent="Error: "+error.message;}
+}
+
+async function loadAiUpdates(){
+  $("aiList").textContent="Loading...";$("aiMessage").textContent="";
+  try{
+    const snapshot=await getDocs(collection(db,"ai_pending"));
+    const rows=snapshot.docs.map(x=>({id:x.id,data:x.data()})).filter(x=>x.data.status!=="rejected" && x.data.status!=="published");
+    rows.sort((a,b)=>(b.data.foundAt?.toMillis?.()||0)-(a.data.foundAt?.toMillis?.()||0));
+    $("aiList").innerHTML="";
+    if(!rows.length){$("aiList").textContent="No pending AI updates. Run the GitHub workflow to scan sources.";return;}
+    rows.forEach(({id,data})=>{
+      const box=document.createElement("div");box.className="item";
+      const title=document.createElement("b");title.textContent=data.title||"Untitled notice";
+      const meta=document.createElement("p");meta.textContent="Category: "+(categoryNames[data.category]||data.category||"Review required")+" | Source: "+(data.sourceName||"Official website");
+      const link=document.createElement("a");link.href=data.url||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent=data.url||"No link";
+      const approve=document.createElement("button");approve.textContent="Approve & Publish";
+      approve.addEventListener("click",async()=>{
+        if(!data.title||!data.url||!categoryNames[data.category]){alert("This item is missing a valid title, URL, or category.");return;}
+        if(!confirm("Official notice and link have been verified? Publish this service?"))return;
+        approve.disabled=true;
+        try{
+          const cleanUrl=new URL(data.url);if(!["http:","https:"].includes(cleanUrl.protocol))throw new Error("Invalid URL");
+          await addDoc(collection(db,"services"),{category:data.category,categoryName:categoryNames[data.category],name:data.title,url:cleanUrl.href,createdAt:serverTimestamp(),source:"AI review"});
+          await updateDoc(doc(db,"ai_pending",id),{status:"published",reviewedAt:serverTimestamp()});
+          $("aiMessage").textContent="Published: "+data.title;await loadAiUpdates();
+        }catch(e){alert("Publish failed: "+e.message);approve.disabled=false;}
+      });
+      const reject=document.createElement("button");reject.className="delete";reject.textContent="Reject";
+      reject.addEventListener("click",async()=>{if(!confirm("Reject this suggestion?"))return;try{await updateDoc(doc(db,"ai_pending",id),{status:"rejected",reviewedAt:serverTimestamp()});await loadAiUpdates();}catch(e){alert(e.message);}});
+      box.append(title,meta,link,document.createElement("br"),approve,reject);$("aiList").appendChild(box);
+    });
+  }catch(e){$("aiList").textContent="Error: "+e.message;}
+}
+
+async function loadMessages(){
+  $("contactList").textContent="Loading...";
+  try{
+    const snapshot=await getDocs(collection(db,"contactMessages"));
+    $("contactList").innerHTML="";
+    if(snapshot.empty){$("contactList").textContent="No messages received yet.";return;}
+    const items=snapshot.docs.map(item=>({id:item.id,data:item.data()}));
+    items.sort((a,b)=>{
+      const at=a.data.createdAt?.toMillis?.()||0;
+      const bt=b.data.createdAt?.toMillis?.()||0;
+      return bt-at;
+    });
+    items.forEach(({id,data})=>{
+      const div=document.createElement("div");div.className="item";
+      const details=document.createElement("div");
+      const date=data.createdAt?.toDate?data.createdAt.toDate().toLocaleString("hi-IN"):"Not available";
+      details.textContent=
+        "Name: "+(data.name||"")+
+        "\nMobile: "+(data.mobile||"")+
+        "\nEmail: "+(data.email||"")+
+        "\nSubject: "+(data.subject||"")+
+        "\nMessage: "+(data.message||"")+
+        "\nDate: "+date;
+      details.style.whiteSpace="pre-line";
+      const del=document.createElement("button");del.className="delete";del.textContent="Delete Message";
+      del.addEventListener("click",async()=>{
+        if(!confirm("क्या यह Message Delete करना चाहते हैं?"))return;
+        del.disabled=true;
+        try{await deleteDoc(doc(db,"contactMessages",id));await loadMessages();}
+        catch(error){alert("Delete Error: "+error.message);del.disabled=false;}
+      });
+      div.append(details,del);
+      $("contactList").appendChild(div);
+    });
+  }catch(error){$("contactList").textContent="Error: "+error.message;}
+}
+</script>
+</body>
+</html>

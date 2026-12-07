@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARKARI YOJANA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff}
+header{background:#d50000;color:#fff;text-align:center;padding:15px 5px}
+header h1{font-size:clamp(22px,5vw,36px)}
+header p{font-size:clamp(10px,2.5vw,16px);margin-top:5px}
+nav{background:#111;display:flex;align-items:center;padding:5px;width:100%;box-sizing:border-box}
+.nav-links{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;width:100%;padding:0;margin:0}
+.nav-links li{min-width:0;text-align:center}
+.nav-links li a{color:#fff;text-decoration:none;padding:10px 2px;font-size:clamp(8.5px,2vw,14.5px);display:block;white-space:nowrap}
+.nav-links li a:hover{background:#d50000}
+.search-area{display:flex;align-items:center;gap:3px}
+.search-area input{width:clamp(60px,16vw,140px);padding:6px;border:0;border-radius:2px;outline:none;min-width:0}
+.search-area button{background:#d50000;color:#fff;border:0;padding:6px 9px;cursor:pointer;font-size:16px;border-radius:3px}
+.container{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:row;align-items:stretch;gap:clamp(6px,1.5vw,15px);padding:clamp(8px,2vw,15px)}
+.box{border:2px solid #d50000;min-width:0}
+.box-header{background:#d50000;color:#fff;text-align:center;padding:clamp(6px,1.2vw,10px) 4px;font-size:clamp(12px,2.6vw,20px);font-weight:bold}
+.box-content{padding:clamp(8px,1.8vw,15px) clamp(6px,1.8vw,18px)}
+.box-content ul{list-style-type:disc;padding-left:clamp(12px,2vw,18px)}
+.box-content ul li{margin-bottom:clamp(7px,1.4vw,12px);line-height:1.35;font-size:clamp(9.5px,1.9vw,14px)}
+.box-content ul li a{color:#00e;text-decoration:underline;font-size:clamp(9.5px,1.9vw,14px);overflow-wrap:anywhere}
+.box-content ul li a:hover{color:#b71c1c}
+.box-content ul li a:visited{color:#551a8b}
+.container.single-view{display:flex;justify-content:center}
+.container.single-view .box{width:100%;max-width:400px}
+.container.search-view{display:flex;justify-content:center;flex-wrap:wrap}
+.container.search-view .box{width:100%;max-width:400px}
+.footer{background:#222;color:#fff;text-align:center;margin-top:25px}
+.footer-links{padding:15px 5px}
+.footer-links a{color:#fff;text-decoration:none;display:inline-block;margin:5px;font-size:12px}
+.footer-links a:hover{color:#fc0}
+.footer-bottom{background:#111;padding:12px 5px;font-size:12px}
+.info-box{margin:15px}
+#contactForm input,#contactForm textarea{width:100%;padding:10px;margin:7px 0 12px;border:1px solid #ccc;border-radius:4px;font-size:15px}
+#contactForm button{background:#d50000;color:#fff;border:0;padding:10px 18px;border-radius:4px}
+#contactStatus{margin-top:10px;font-weight:bold;overflow-wrap:anywhere}
+@media(max-width:480px){.nav-links li a{font-size:8px;padding:9px 0}.search-area input{width:65px}}
+
+/* RESPONSIVE AUTO-FIT FIX */
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
+body{min-height:100vh}
+nav{min-width:0}
+.container{width:100%;max-width:100%;margin:0 auto}
+.container.single-view,.container.search-view{width:100%;max-width:100%;justify-content:stretch}
+.container.single-view .box,.container.search-view .box{width:100%;max-width:none;flex:1 1 100%}
+.info-box{width:calc(100% - 30px);max-width:none}
+@media(max-width:700px){
+ nav{gap:2px;padding:4px 2px}
+ .nav-links{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .nav-links li a{white-space:normal;overflow-wrap:anywhere;line-height:1.15;padding:8px 1px;font-size:clamp(7px,1.8vw,11px)}
+ .search-area{flex:0 0 auto}
+ .search-area input{width:clamp(48px,13vw,85px)}
+ .container{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+ .container.single-view,.container.search-view{display:flex;flex-direction:column;align-items:stretch}
+ .container.single-view .box,.container.search-view .box{width:100%;max-width:none}
+ .info-box{width:calc(100% - 16px);margin:8px}
+}
+@media(max-width:380px){
+ header{padding:12px 4px}
+ .container{grid-template-columns:1fr}
+ .nav-links li a{font-size:7px}
+ .search-area input{width:45px}
+}
+
+</style>
+</head>
+<body>
+<header>
+<h1>SARKARI YOJANA<sup>TM</sup></h1>
+<p>sarkariyojana2027.web.app</p>
+</header>
+
+<nav>
+<ul class="nav-links">
+<li><a href="#" onclick="showTab('all');return false;">Home</a></li>
+<li><a href="#" onclick="showTab('jobs');return false;">Latest Job</a></li>
+<li><a href="#" onclick="showTab('admit');return false;">Admit Card</a></li>
+<li><a href="#" onclick="showTab('result');return false;">Result</a></li>
+<li><a href="#" onclick="showTab('answerKeys');return false;">Answer Key</a></li>
+<li><a href="#" onclick="showTab('syllabus');return false;">Syllabus</a></li>
+<li><a href="#" onclick="showTab('admission');return false;">Admission</a></li>
+</ul>
+<div class="search-area">
+<button class="search-btn" onclick="toggleSearch()" aria-label="Search">🔍</button>
+<input type="text" id="searchInput" placeholder="Search..." oninput="searchServices()" style="display:none;">
+</div>
+</nav>
+
+<div class="container" id="mainContainer">
+<div class="box" id="result"><div class="box-header">Results</div><div class="box-content"><ul></ul></div></div>
+
+<div class="box" id="admit"><div class="box-header">Admit Cards</div><div class="box-content"><ul></ul></div></div>
+
+<div class="box" id="jobs"><div class="box-header">Latest Jobs</div><div class="box-content"><ul></ul></div></div>
+
+<div class="box" id="answerKeys"><div class="box-header">Answer Keys</div><div class="box-content"><ul></ul></div></div>
+
+<div class="box" id="syllabus"><div class="box-header">Syllabus</div><div class="box-content"><ul></ul></div></div>
+
+<div class="box" id="admission"><div class="box-header">Admission</div><div class="box-content"><ul></ul></div></div>
+</div>
+
+<div class="box info-box" id="contactUs" style="display:none">
+<div class="box-header">Contact Us (संपर्क करें)</div>
+<div class="box-content">
+<h3>हमसे संपर्क करें</h3>
+<p>यदि आपको हमारी वेबसाइट से संबंधित कोई समस्या, सुझाव या शिकायत है, तो नीचे दिए गए फॉर्म से हमसे संपर्क कर सकते हैं।</p><br>
+<form id="contactForm">
+<label for="contactName">आपका नाम</label>
+<input id="contactName" name="name" type="text" placeholder="अपना नाम लिखें" required>
+<label for="contactMobile">मोबाइल नंबर</label>
+<input id="contactMobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर लिखें" required>
+<label for="contactEmail">ईमेल (वैकल्पिक)</label>
+<input id="contactEmail" name="email" type="email" placeholder="अपना ईमेल लिखें">
+<label for="contactSubject">विषय</label>
+<input id="contactSubject" name="subject" type="text" placeholder="समस्या का विषय लिखें" required>
+<label for="contactMessage">अपना संदेश लिखें</label>
+<textarea id="contactMessage" name="message" placeholder="अपनी समस्या या सुझाव लिखें" rows="5" required></textarea><br>
+<button type="submit" id="contactSubmit">Submit</button>
+<p id="contactStatus" role="status"></p>
+</form>
+</div></div>
+
+<div class="box info-box" id="aboutUs" style="display:none">
+<div class="box-header">About Us (हमारे बारे में)</div><div class="box-content">
+<h3>Sarkari Yojana 2027 में आपका स्वागत है।</h3>
+<p>Sarkari Yojana 2027 एक सूचनात्मक वेबसाइट है, जिसका उद्देश्य आम नागरिकों तक सरकारी योजनाओं, सरकारी नौकरियों और शिक्षा से संबंधित महत्वपूर्ण जानकारियाँ पहुँचाना है।</p>
+<h3>हमारी सेवाएँ</h3><ul>
+<li>सरकारी योजनाओं की जानकारी।</li><li>सरकारी नौकरी एवं भर्ती की जानकारी।</li><li>एडमिट कार्ड और परीक्षा परिणाम।</li><li>Answer Key और Syllabus।</li><li>Admission एवं ऑनलाइन आवेदन की जानकारी।</li>
+</ul><h3>हमारा उद्देश्य</h3><p>हमारा उद्देश्य उपयोगकर्ताओं को एक ही स्थान पर उपयोगी और महत्वपूर्ण जानकारी उपलब्ध कराना है, ताकि उन्हें सही जानकारी खोजने में आसानी हो।</p>
+<p>हम किसी भी सरकारी विभाग या मंत्रालय की आधिकारिक वेबसाइट नहीं हैं।</p>
+</div></div>
+
+<div class="box info-box" id="disclaimer" style="display:none">
+<div class="box-header">Disclaimer (अस्वीकरण)</div><div class="box-content">
+<h3>अस्वीकरण</h3>
+<p>Sarkari Yojana 2027 किसी भी सरकारी विभाग या मंत्रालय की आधिकारिक वेबसाइट नहीं है।</p>
+<p>इस वेबसाइट पर सरकारी योजनाओं, नौकरियों, एडमिट कार्ड, रिजल्ट, उत्तर कुंजी और प्रवेश से संबंधित जानकारी केवल शैक्षिक एवं सूचनात्मक उद्देश्य से दी जाती है।</p>
+<p>हम उपलब्ध जानकारी को सही और अपडेट रखने का प्रयास करते हैं, लेकिन इसकी पूर्ण शुद्धता की गारंटी नहीं देते।</p>
+<p>किसी भी आवेदन, पंजीकरण या भुगतान से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी अवश्य जाँच लें।</p>
+<p>इस वेबसाइट पर दिए गए बाहरी लिंक और उनकी सामग्री पर हमारा नियंत्रण नहीं है।</p>
+<p>किसी भी प्रकार की त्रुटि, नुकसान या असुविधा के लिए वेबसाइट संचालक जिम्मेदार नहीं होगा।</p>
+</div></div>
+
+<div class="box info-box" id="privacyPolicy" style="display:none">
+<div class="box-header">Privacy Policy (गोपनीयता नीति)</div><div class="box-content">
+<h3>गोपनीयता नीति</h3>
+<p>Sarkari Yojana 2027 अपने वेबसाइट उपयोगकर्ताओं की गोपनीयता का सम्मान करती है।</p>
+<p>हमारी वेबसाइट पर उपलब्ध जानकारी देखने के लिए सामान्यतः किसी व्यक्तिगत जानकारी की आवश्यकता नहीं होती।</p>
+<p>यदि आप Contact Form के माध्यम से हमसे संपर्क करते हैं, तो आपके द्वारा दी गई जानकारी का उपयोग केवल आपकी समस्या का उत्तर देने के लिए किया जाएगा।</p>
+<p>हम उपयोगकर्ताओं की व्यक्तिगत जानकारी किसी अन्य व्यक्ति या संस्था को बेचते या किराए पर नहीं देते।</p>
+<p>हमारी वेबसाइट पर अन्य सरकारी एवं बाहरी वेबसाइटों के लिंक उपलब्ध हो सकते हैं। उन वेबसाइटों की Privacy Policy अलग हो सकती है।</p>
+<p>वेबसाइट की सेवाओं और सुरक्षा में सुधार के लिए इस Privacy Policy में समय-समय पर बदलाव किया जा सकता है।</p>
+<p>इस वेबसाइट का उपयोग करके आप इस Privacy Policy से सहमत होते हैं।</p>
+</div></div>
+
+<footer class="footer">
+<div class="footer-links">
+<a href="#" onclick="showTab('all');return false;">Home</a>
+<a href="#" onclick="showTab('aboutUs');return false;">About Us</a>
+<a href="#" onclick="showTab('contactUs');return false;">Contact Us</a>
+<a href="#" onclick="showTab('privacyPolicy');return false;">Privacy Policy</a>
+<a href="#" onclick="showTab('disclaimer');return false;">Disclaimer</a>
+</div>
+<div class="footer-bottom">© 2027 Sarkari Yojana. All Rights Reserved.</div>
+</footer>
+
+<script>
+const categoryIds = ["result","admit","jobs","answerKeys","syllabus","admission"];
+
+function hideInfoSections(){
+  ["contactUs","aboutUs","disclaimer","privacyPolicy"].forEach(id=>{
+    document.getElementById(id).style.display="none";
+  });
+}
+function showTab(tab){
+  const container=document.getElementById("mainContainer");
+  const searchInput=document.getElementById("searchInput");
+  searchInput.value="";
+  searchInput.style.display="none";
+  hideInfoSections();
+  container.classList.remove("search-view");
+  if(tab==="all"){
+    container.classList.remove("single-view");
+    categoryIds.forEach(id=>document.getElementById(id).style.display="block");
+    return;
+  }
+  if(categoryIds.includes(tab)){
+    container.classList.add("single-view");
+    categoryIds.forEach(id=>document.getElementById(id).style.display=id===tab?"block":"none");
+  }else{
+    container.classList.remove("single-view");
+    container.querySelectorAll(".box").forEach(box=>box.style.display="none");
+    const section=document.getElementById(tab);
+    if(section) section.style.display="block";
+  }
+}
+function searchServices(){
+  const input=document.getElementById("searchInput").value.toLowerCase().trim();
+  const container=document.getElementById("mainContainer");
+  container.classList.remove("single-view");
+  hideInfoSections();
+  if(!input){
+    container.classList.remove("search-view");
+    categoryIds.forEach(id=>document.getElementById(id).style.display="block");
+    return;
+  }
+  container.classList.add("search-view");
+  categoryIds.forEach(id=>{
+    const box=document.getElementById(id);
+    box.style.display=box.innerText.toLowerCase().includes(input)?"block":"none";
+  });
+}
+function toggleSearch(){
+  const input=document.getElementById("searchInput");
+  if(input.style.display==="none"){input.style.display="block";input.focus();}
+  else{input.style.display="none";input.value="";searchServices();}
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyBRe4Us6g99zxDTAgYj9qkMDQ-FUlomOao",
+  authDomain:"sarkariyojana2027.firebaseapp.com",
+  projectId:"sarkariyojana2027",
+  storageBucket:"sarkariyojana2027.firebasestorage.app",
+  messagingSenderId:"438481802084",
+  appId:"1:438481802084:web:8ca519d5a510e5c5616071"
+};
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+async function loadPublicServices(){
+  try{
+    const snapshot=await getDocs(collection(db,"services"));
+    snapshot.forEach(item=>{
+      const data=item.data();
+      const categoryId=data.category;
+      if(!categoryIds.includes(categoryId) || !data.name || !data.url) return;
+      let validUrl;
+      try{validUrl=new URL(data.url);}catch{return;}
+      if(!["http:","https:"].includes(validUrl.protocol)) return;
+      const box=document.getElementById(categoryId);
+      const list=box.querySelector(".box-content ul");
+      const li=document.createElement("li");
+      const link=document.createElement("a");
+      link.href=validUrl.href;
+      link.textContent=data.name;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+  }catch(error){
+    console.error("Services load error:",error);
+  }
+}
+loadPublicServices();
+
+const form=document.getElementById("contactForm");
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const status=document.getElementById("contactStatus");
+  const button=document.getElementById("contactSubmit");
+  const formData=new FormData(form);
+  const name=String(formData.get("name")||"").trim();
+  const mobile=String(formData.get("mobile")||"").trim();
+  const email=String(formData.get("email")||"").trim();
+  const subject=String(formData.get("subject")||"").trim();
+  const message=String(formData.get("message")||"").trim();
+  if(!name||!/^[0-9]{10}$/.test(mobile)||!subject||!message){
+    status.textContent="कृपया सभी जरूरी जानकारी सही भरें।";
+    return;
+  }
+  button.disabled=true;
+  status.textContent="संदेश भेजा जा रहा है...";
+  try{
+    await addDoc(collection(db,"contactMessages"),{
+      name,mobile,email,subject,message,createdAt:serverTimestamp()
+    });
+    status.textContent="आपका संदेश सफलतापूर्वक भेज दिया गया है।";
+    form.reset();
+  }catch(error){
+    console.error("Contact form error:",error);
+    status.textContent="संदेश नहीं भेजा जा सका: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+});
+</script>
+</body>
+</html>
